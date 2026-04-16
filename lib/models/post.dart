@@ -1,0 +1,20 @@
+class Post {
+  final int id;
+  final String title;
+  final String body;
+
+  Post({
+    required this.id,
+    required this.title,
+    required this.body,
+  });
+
+  // 👉 THÊM LẠI factory
+  factory Post.fromJson(Map<String, dynamic> json) {
+    return Post(
+      id: json['id'] ?? 0,
+      title: json['title'] ?? "No title",
+      body: json['body'] ?? "No content",
+    );
+  }
+}
